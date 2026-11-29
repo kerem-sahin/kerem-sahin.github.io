@@ -1,7 +1,7 @@
 /* Harfin içinden geç.
-   Her afişin sonunda sıradakinin adı, sıradaki afişin renginde yazılı durur.
-   Kaydırdıkça kamera o adın bir harfine (ya da bir noktaya) dalar; ekran o renge boyanır,
-   yeni afiş o renkte açılır. Her kapıda başka bir harf seçilir. */
+   Her afişin sonundaki tekrar eden kelime şeridi ("ne giysem…") sıradaki afişin renginde yazılıdır.
+   Şerit ekranda durur, kaydırdıkça kamera bir kelimenin bir harfine (ya da noktasına) dalar;
+   ekran o renge boyanır, yeni afiş o renkte açılır. Uygulama adları sayfada bir kez görünür. */
 
 /* Sayfa yenilenince her zaman kapaktan başlasın (tarayıcı eski kaydırma yerini hatırlamasın). */
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -13,21 +13,21 @@ addEventListener("pageshow", e => { if (e.persisted) toTop(); });
 
 const C = { yellow: "#FFE600", blue: "#2341B5", cream: "#F1E4C6", ink: "#111114", red: "#D8323C", electric: "#1F33D6", paper: "#E9E7DF" };
 
-// at: dalınacak karakterin sırası · mode: mid (gövde ortası), low (gövdenin altı), top (en üst parça: İ'nin noktası, ünlemin çubuğu), bottom (en alt parça: nokta)
+// out: afişten çıkarken şeridin hangi kelimesine dalınır. col: sütun (0-1; telefonda yalnız ilk iki sütun görünür), at: harfin sırası,
+// mode: mid (gövde ortası), top (en üst parça: i'nin noktası, ğ'nin şapkası)
+// ink: o afişin yazı rengi (üst bar bu renge döner)
 const CHAIN = [
-  { app: "katman",    theme: "t-yellow",   bg: C.yellow },                          // kapaktaki sarı yıldızdan
-  { app: "plainday",  theme: "t-red",      bg: C.red,      at: 3, mode: "mid" },    // PLA[I]NDAY
-  { app: "sweetspot", theme: "t-electric", bg: C.electric, at: 6, mode: "low" },    // SWEETS[P]OT
-  { app: "here",      theme: "t-paper",    bg: C.paper,    at: 4, mode: "bottom" }, // HERE[.]
-  { app: "notecook",  theme: "t-blue",     bg: C.blue,     at: 2, mode: "mid" },    // NO[T]ECOOK
-  { app: "milyonda",  theme: "t-cream",    bg: C.cream,    at: 4, mode: "top" },    // 85 M[İ]'nin noktası
-  { app: "fiziyoo",   theme: "t-red",      bg: C.red,      at: 2, mode: "mid" },    // Fİ[Z]İYOO
-  { door: "BANA YAZ!", bg: C.ink,                          at: 8, mode: "top" }     // ünlemin çubuğu
+  { app: "katman",    theme: "t-yellow",   bg: C.yellow,   ink: C.ink,   out: { col: 1, at: 1, mode: "top" } },  // g[i]ysem'in noktası
+  { app: "plainday",  theme: "t-red",      bg: C.red,      ink: C.cream, out: { col: 1, at: 3, mode: "mid" } },  // unu[t]ma
+  { app: "sweetspot", theme: "t-electric", bg: C.electric, ink: C.cream, out: { col: 0, at: 2, mode: "mid" } },  // sa[k]lı
+  { app: "here",      theme: "t-paper",    bg: C.paper,    ink: C.ink,   out: { col: 1, at: 0, mode: "mid" } },  // [v]er
+  { app: "notecook",  theme: "t-blue",     bg: C.blue,     ink: C.cream, out: { col: 1, at: 1, mode: "mid" } },  // a[l]
+  { app: "milyonda",  theme: "t-cream",    bg: C.cream,    ink: C.ink,   out: { col: 0, at: 2, mode: "mid" } },  // ye[n]iden
+  { app: "fiziyoo",   theme: "t-red",      bg: C.red,      ink: C.cream, out: { col: 1, at: 2, mode: "mid" } },  // du[r]
+  { end: true,                             bg: C.ink }                                                          // iletişim
 ];
 
 function posterHTML(a, theme, no) {
-  let cols = "";
-  for (let c = 0; c < 8; c++) cols += `<span class="rep-col${c >= 4 ? " wide" : ""}">${Array(5).fill(`<i>${a.rep[c % 2]}</i>`).join("")}</span>`;
   const art = a.drawing
     ? `<div class="ht ht-draw">${POSTURE}</div>`
     : `<button class="ht" type="button" data-shots="${a.shots.join(",")}" ${a.invert ? 'data-invert="1"' : ""} aria-label="${a.name}: gerçek ekranı göster">
@@ -55,16 +55,22 @@ function posterHTML(a, theme, no) {
         <p class="p-cta">${link}${extra}</p>
       </div>
     </div>
-    <div class="rep" aria-hidden="true">${cols}</div>
     <div class="meta-row foot"><span>No.${String(no).padStart(2, "0")}</span><span>${a.name}</span><span lang="en">${a.plat}</span><span class="hide-s">2026</span><span class="hide-s">Kerem Şahin</span></div>
   </section>`;
 }
-function doorHTML(name, from, to, label, at, mode) {
+// Kapı: afişin kelime şeridi, sıradaki afişin renginde. İlk satır net, alttakiler giderek bulanık.
+function doorHTML(words, from, to, ink, label, out) {
+  let cols = "";
+  for (let c = 0; c < 8; c++) {
+    let rows = "";
+    for (let r = 0; r < 5; r++) rows += `<i${r ? ' class="soft"' : ""}>${words[c % 2]}</i>`;
+    cols += `<span class="rep-col${c >= 4 ? " wide" : ""}">${rows}</span>`;
+  }
   return `
-  <section class="dive door" style="--from:${from}; --to:${to}" aria-label="Sıradaki: ${name}">
+  <section class="dive door" style="--from:${from}; --to:${to}" data-ink="${ink}" aria-hidden="true">
     <div class="stage">
       <p class="door-label"><span>${label}</span><span>kaydır ↓</span></p>
-      <div class="fit door-text zoomer" data-cap="42" data-at="${at}" data-mode="${mode}"><span>${name}</span></div>
+      <div class="rep door-rep zoomer" data-col="${out.col}" data-at="${out.at}" data-mode="${out.mode}">${cols}</div>
       <div class="fill"></div>
     </div>
   </section>`;
@@ -72,13 +78,12 @@ function doorHTML(name, from, to, label, at, mode) {
 
 let html = "";
 CHAIN.forEach((c, i) => {
+  if (!c.app) return;
   // Afiş, başlığı ve görseli ekrandayken bir süre durur (yapışkan tutma), sonra akmaya devam eder.
-  if (c.app) html += `<div class="hold" style="background:${c.bg}">${posterHTML(APPS[c.app], c.theme, i + 1)}</div>`;
+  html += `<div class="hold" style="background:${c.bg}" data-ink="${c.ink}">${posterHTML(APPS[c.app], c.theme, i + 1)}</div>`;
   const next = CHAIN[i + 1];
-  if (!next) return;
-  const name = next.app ? APPS[next.app].name : next.door;
-  const label = next.app ? `sıradaki · No.${String(i + 2).padStart(2, "0")}` : "son durak";
-  html += doorHTML(name, c.bg, next.bg, label, next.at, next.mode);
+  const label = next.app ? `sıradaki · No.${String(i + 2).padStart(2, "0")}` : "son durak · iletişim";
+  html += doorHTML(APPS[c.app].rep, c.bg, next.bg, c.ink, label, c.out);
 });
 document.getElementById("chain").innerHTML = html;
 
@@ -105,17 +110,19 @@ const dives = [...document.querySelectorAll(".dive")].map(sec => ({
 // Hedef karakteri tuvale çizip mürekkebin nerede olduğuna bakar; dalış noktasını ve o parçanın enini/boyunu bulur.
 function aimLetter(el) {
   const at = +el.dataset.at || 0, mode = el.dataset.mode || "mid";
-  const tn = el.firstElementChild.firstChild, ch = tn.data[at];
-  const fs = parseFloat(el.style.fontSize);
-  if (!(fs > 0)) return null;                      // görünmeyen sekmede ölçü yok; sonra yeniden denenir
+  const col = [...el.querySelectorAll(".rep-col")][+el.dataset.col || 0];
+  const word = col && col.querySelector("i");
+  if (!word || !word.getClientRects().length) return null;   // görünmüyor; sonra yeniden denenir
+  const tn = word.firstChild, ch = tn.data[at];
+  const cs = getComputedStyle(word), fs = parseFloat(cs.fontSize);
+  if (!(fs > 0)) return null;
   const rng = document.createRange(); rng.setStart(tn, at); rng.setEnd(tn, at + 1);
   const lr = rng.getBoundingClientRect(), er = el.getBoundingClientRect();
 
   const pad = Math.ceil(fs * 0.1), W = Math.ceil(fs * 1.2), H = Math.ceil(fs * 1.5), base = Math.round(fs * 1.15);
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const x = c.getContext("2d", { willReadFrequently: true });
-  x.font = `400 ${fs}px "League Gothic"`;
-  try { x.fontStretch = "semi-condensed"; } catch (_) {}
+  x.font = `${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
   const m = x.measureText(ch);
   x.fillText(ch, pad, base);
   const d = x.getImageData(0, 0, W, H).data;
@@ -177,11 +184,25 @@ function measure() {
 
 const fades = document.querySelectorAll(".cover-dive .fade-out");
 const avatar = document.querySelector(".cover-dive .cover-avatar");
+const touch = matchMedia("(pointer: coarse)").matches;
+const bar = document.querySelector(".bar");
+const inkZones = [...document.querySelectorAll("[data-ink]")];
+let barInk = "";
 function frame() {
   if (dives.some(d => !d.smax)) { if (innerWidth > 0) layoutSoon(); return; }
   const vh = innerHeight;
+  // Üst bar: altındaki bölümün yazı rengini alır (karıştırma efekti yerine; telefonda çok daha hafif)
+  let ink = "#F3E2BF";
+  for (const z of inkZones) { const r = z.getBoundingClientRect(); if (r.top <= 24 && r.bottom > 24) { ink = z.dataset.ink; break; } }
+  if (ink !== barInk) { barInk = ink; bar.style.color = ink; }
   dives.forEach(d => {
+    const r = d.sec.getBoundingClientRect();
+    const away = r.bottom < -50 || r.top > vh + 50;
+    if (away && d.idle) return;                       // ekrandan uzaktakiler bir kez yerleşir, sonra dokunulmaz
+    d.idle = away;
     const p = sectionProgress(d.sec);
+    d.sec.classList.toggle("diving", p > .04 && p < 1);
+    if (touch) d.z.style.willChange = p > 0 && p < 1 ? "transform" : "";
     const q = reduceMotion ? (p > .5 ? 1 : 0) : seg(p, .1, .9);
     const s = Math.exp(Math.log(d.smax) * easeIn(q));
     const m = easeInOut(seg(p, .1, .55));
@@ -199,14 +220,20 @@ function frame() {
   if (!reduceMotion) document.querySelectorAll(".spin").forEach(s => s.style.transform = `rotate(${scrollY * 0.12}deg)`);
 }
 
-revealOnView(".reveal, .rep, .p-title, .p-art, .contact-reveal");
-scrollStretch(".p-title > span");
+revealOnView(".reveal, .p-title, .p-art, .contact-reveal");
+if (!touch) scrollStretch(".p-title > span");   // telefonda kapalı: her karede dev yazıyı yeniden çizdiriyordu
 
 function layout() { fitAll(); measure(); if (dives.every(d => d.smax)) frame(); }
 let pending = false;
 function layoutSoon() { if (pending) return; pending = true; setTimeout(() => { pending = false; layout(); }, 200); }
-let rz;
-addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { layout(); document.querySelectorAll("button.ht").forEach(b => drawHT(b).catch(() => {})); }, 150); });
+// Telefonda adres çubuğu açılıp kapanınca yalnızca yükseklik değişir: o zaman hiçbir şeyi yeniden çizme.
+let rz, lastW = innerWidth;
+addEventListener("resize", () => {
+  if (innerWidth === lastW) return;
+  lastW = innerWidth;
+  clearTimeout(rz);
+  rz = setTimeout(() => { layout(); document.querySelectorAll("button.ht").forEach(b => drawHT(b).catch(() => {})); }, 150);
+});
 document.fonts.ready.then(() => {
   layout();
   document.documentElement.classList.add("ready");

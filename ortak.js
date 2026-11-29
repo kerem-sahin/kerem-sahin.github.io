@@ -174,7 +174,8 @@ function onScrollFrame(fn) {
   let t = false;
   const run = () => { t = false; fn(); };
   addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(run); } }, { passive: true });
-  addEventListener("resize", () => requestAnimationFrame(run));
+  let w = innerWidth;
+  addEventListener("resize", () => { if (innerWidth !== w) { w = innerWidth; requestAnimationFrame(run); } });
   run();
 }
 const sectionProgress = el => {

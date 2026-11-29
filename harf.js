@@ -72,7 +72,8 @@ function doorHTML(name, from, to, label, at, mode) {
 
 let html = "";
 CHAIN.forEach((c, i) => {
-  if (c.app) html += posterHTML(APPS[c.app], c.theme, i + 1);
+  // Afiş, başlığı ve görseli ekrandayken bir süre durur (yapışkan tutma), sonra akmaya devam eder.
+  if (c.app) html += `<div class="hold" style="background:${c.bg}">${posterHTML(APPS[c.app], c.theme, i + 1)}</div>`;
   const next = CHAIN[i + 1];
   if (!next) return;
   const name = next.app ? APPS[next.app].name : next.door;

@@ -27,3 +27,8 @@
 @media (orientation: portrait) {
   .zoom .cover-star { top: -4vw; right: -2vw; }
 }
+
+/* Duraklama: afiş üstte sabit kalır, altındaki boşluk kadar kaydırınca yoluna devam eder */
+.hold { position: relative; }
+.hold > .poster { position: sticky; top: 0; }
+.hold::after { content: ""; display: block; height: 55svh; }

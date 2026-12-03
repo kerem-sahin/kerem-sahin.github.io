@@ -33,6 +33,14 @@ const APPS = {
     link: ["Bir hayat yaşa ↗", "https://85milyondabir.com.tr"],
     rep: ["yeniden", "doğ"], shots: ["85-card-1.jpg", "85-card-2.jpg"]
   },
+  kornokta: {
+    name: "KÖR NOKTA", plat: "Web · iOS", status: "WEB",
+    why: "kare polis, üçgen şüpheli, yuvarlak kurban. fikir bu üç şekille başladı.",
+    say: "Polisleri yerleştir, katili mantıkla bul. iOS sürümü yapım aşamasında.",
+    stack: "JavaScript · SwiftUI",
+    link: ["Web'de oyna ↗", "https://kerem-sahin.github.io/kor-nokta/"],
+    rep: ["katil", "kim"], shots: ["kornokta-1.jpg", "kornokta-2.jpg"], invert: true
+  },
   fiziyoo: {
     name: "FİZİYOO", plat: "iOS", status: "YAPIMDA",
     why: "babam fizyoterapist, küçüklüğümden beri yanında çalışıyorum.",

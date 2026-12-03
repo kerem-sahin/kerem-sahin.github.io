@@ -23,6 +23,7 @@ const CHAIN = [
   { app: "here",      theme: "t-paper",    bg: C.paper,    ink: C.ink,   out: { col: 1, at: 0, mode: "mid" } },  // [v]er
   { app: "notecook",  theme: "t-blue",     bg: C.blue,     ink: C.cream, out: { col: 1, at: 1, mode: "mid" } },  // a[l]
   { app: "milyonda",  theme: "t-cream",    bg: C.cream,    ink: C.ink,   out: { col: 0, at: 2, mode: "mid" } },  // ye[n]iden
+  { app: "kornokta",  theme: "t-ink",      bg: C.ink,      ink: C.cream, out: { col: 1, at: 1, mode: "top" } },  // k[i]m'in noktası
   { app: "fiziyoo",   theme: "t-red",      bg: C.red,      ink: C.cream, out: { col: 1, at: 2, mode: "mid" } },  // du[r]
   { end: true,                             bg: C.ink }                                                          // iletişim
 ];

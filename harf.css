@@ -54,3 +54,6 @@
   .door-rep .rep-col:nth-child(n+3) { display: none; }
   .door-rep i { font-size: clamp(34px, 12vw, 58px); }
 }
+
+/* KÖR NOKTA: Ö'nün noktaları üst bara değmesin */
+.poster.t-ink { padding-top: calc(var(--pad) + 54px); }

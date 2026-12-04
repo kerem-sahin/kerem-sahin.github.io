@@ -36,10 +36,10 @@ const APPS = {
   kornokta: {
     name: "KÖR NOKTA", plat: "Web · iOS", status: "WEB",
     why: "kare polis, üçgen şüpheli, yuvarlak kurban. fikir bu üç şekille başladı.",
-    say: "Polisleri yerleştir, katili mantıkla bul. iOS sürümü yapım aşamasında.",
+    say: "Polisleri yerleştir, katili mantıkla bul. iOS sürümü App Store incelemesinde.",
     stack: "JavaScript · SwiftUI",
     link: ["Web'de oyna ↗", "https://kerem-sahin.github.io/kor-nokta/"],
-    rep: ["katil", "kim"], shots: ["kornokta-1.jpg", "kornokta-2.jpg"], invert: true
+    rep: ["katil", "kim"], shots: ["kornokta-1.jpg?v=2", "kornokta-2.jpg?v=2"], invert: true
   },
   fiziyoo: {
     name: "FİZİYOO", plat: "iOS", status: "YAPIMDA",

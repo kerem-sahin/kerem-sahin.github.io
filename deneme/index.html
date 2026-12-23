@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kerem Şahin · deneme</title>
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic:wdth@75..100&family=Geist:wght@300;400;500&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="stil.css?v=1">
+</head>
+<body>
+<header class="bar"><a href="#top">Kerem Şahin</a><nav><a href="#program">Program</a><a href="#yaz">Bana yaz</a></nav></header>
+<div class="atla" aria-hidden="true"></div>
+<div class="olcek" aria-hidden="true"></div>
+<main>
+  <section class="kapak" id="top">
+    <div class="sahne">
+      <div class="kapak-ust sonen"><span>Portfolyo</span><span>Aralık 2026</span><span>Konya</span></div>
+      <h1 aria-label="Kerem Şahin"><span aria-hidden="true">KEREM</span><i class="yildiz-yer" aria-hidden="true"></i><span aria-hidden="true">ŞAHİN</span></h1>
+      <img class="avatar" src="assets/avatar-full.png" alt="Kerem'in piksel avatarı" width="100" height="320">
+      <div class="kapak-alt sonen"><p>üniversite öğrencisiyim.<br>okulun yanında uygulama yapıyorum.</p><small>kaydır, yıldıza dal ↓</small></div>
+      <svg class="dalan" viewBox="-50 -50 100 100" aria-hidden="true"><polygon points="0,-50 9,-21 35,-35 21,-9 50,0 21,9 35,35 9,21 0,50 -9,21 -35,35 -21,9 -50,0 -21,-9 -35,-35 -9,-21"/></svg>
+    </div>
+  </section>
+
+  <section class="program" id="program" aria-label="Program: bütün işler">
+    <div class="sahne" id="sahne">
+      <nav class="liste gercek" aria-label="İşler"></nav>
+    </div>
+  </section>
+
+  <div class="afis" id="kor-nokta" data-sekil="daire" data-m="#111114"><div class="tut">
+  <section class="poster vaka">
+    <h2 class="dev"><span>KÖR NOKTA</span></h2>
+    <div class="vaka-ic">
+      <div class="vaka-yazi">
+        <p class="neden">kare polis, üçgen şüpheli, yuvarlak kurban. fikir bu üç şekille başladı.</p>
+        <ol class="kural">
+          <li>polis, satırını ve sütununu görür. görüşü ilk kişide durur.</li>
+          <li>katil hariç bütün şüphelileri gördü.</li>
+          <li>kurbanı görmedi. katil, kurbanın hemen yanında.</li>
+        </ol>
+        <p class="dugmeler"><a class="dugme" href="https://kerem-sahin.github.io/kor-nokta/" target="_blank" rel="noopener">Günün vakasını oyna ↗</a><a class="dugme bos" href="https://apps.apple.com/tr/app/k%C3%B6r-nokta-dedektif-bulmaca/id6842653676" target="_blank" rel="noopener">App Store ↗</a></p>
+      </div>
+      <div class="oyun">
+        <div class="tahta" id="tahta" role="group" aria-label="Küçük vaka: 5'e 5 tahta"></div>
+        <div class="durum"><p id="durum" aria-live="polite"></p><button id="sifirla" type="button" hidden>baştan</button></div>
+      </div>
+    </div>
+  </section>
+  </div></div>
+  <div class="afis" id="plainday" data-sekil="ucgen" data-m="#111114"><div class="tut">
+  <section class="poster gorev">
+    <h2 class="dev"><span>PLAINDAY</span></h2>
+    <div class="yaz">
+      <label for="cumle">bir cümle yaz</label>
+      <input id="cumle" type="text" value="Cuma fizyoloji ödevi 18:00" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="60" enterkeyhint="done">
+      <div class="ornek" aria-label="Örnek cümleler"><button type="button">her sabah 7de alarm vitamin</button><button type="button">yarın annemi ara 18:00</button><button type="button">her pazartesi ve çarşamba yüzme</button></div>
+    </div>
+    <div class="fis" id="fis"><button type="button" class="tik" aria-pressed="false" aria-label="Görevi tamamla"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21 L17 30 L33 11"/></svg></button><div aria-live="polite"><p class="fis-ad"></p><p class="fis-alt"></p></div></div>
+    <div class="gorev-alt">
+      <p class="neden">telaşın ortasında akla gelen iş, hemen yazılmazsa unutuluyor.</p>
+      <div><p class="dugmeler"><a class="dugme" href="https://apps.apple.com/tr/app/plainday/id6823780735" target="_blank" rel="noopener">App Store ↗</a><a class="dugme bos" href="https://github.com/kerem-sahin/plainparse" target="_blank" rel="noopener">Cümle motoru açık kaynak ↗</a></p></div>
+    </div>
+  </section>
+  </div></div>
+  <div class="afis" id="85-milyonda-1" data-sekil="daire" data-m="#2341B5"><div class="tut">
+  <section class="poster dogum">
+    <div class="iller" id="iller" aria-hidden="true"></div>
+    <div class="dogum-yazi">
+      <h2 class="dev"><span>85 MİLYONDA 1</span></h2>
+      <p class="neden">bir hayat simülasyonu oynuyorum ve neredeyse her seferinde çok uzak bir ülkede doğuyorum.</p>
+      <div class="kader" aria-live="polite"><p class="kader-il"></p><p class="kader-alt"></p></div>
+      <p class="dugmeler"><button class="dugme" id="dog" type="button">Türkiye'de doğ</button><a class="dugme bos" href="https://85milyondabir.com.tr" target="_blank" rel="noopener">Bütün hayatı yaşa ↗</a></p>
+      <p class="kaynak">her nokta bir il. büyüklüğü, 2025'te orada doğan bebek sayısı (TÜİK).</p>
+    </div>
+  </section>
+  </div></div>
+  <div class="afis" id="fiziyoo" data-sekil="kare" data-m="#F6E7C8"><div class="tut">
+  <section class="poster beden">
+    <h2 class="dev"><span>FİZİYOO</span></h2>
+    <svg id="beden" viewBox="0 0 700 640" role="group" aria-label="Oynatılabilir postür çizimi"></svg>
+    <div class="beden-yazi">
+      <p class="neden">babam fizyoterapist, küçüklüğümden beri yanında çalışıyorum.</p>
+      <p>fizyoterapistler için klinik uygulaması. hâlâ yapıyorum.</p>
+      <p class="kaynak">noktaları tutup oynat. örnek çizimdir, ölçüm değildir.</p>
+    </div>
+  </section>
+  </div></div>
+  <div class="afis" id="digerleri" data-sekil="yildiz" data-m="#111114" data-son><div class="tut">
+  <section class="poster kartlar" aria-label="Diğer uygulamalar">
+    <article class="kart genis" id="katman" style="--z:#FFE600;--m:#111114">
+      <div class="kart-yazi"><h3>KATMAN</h3><p>kapıdan çıkmadan aynı soru: bugün ne giysem? her sabah tek karar veriyor.</p><a class="dugme" href="https://apps.apple.com/tr/app/katman-bug%C3%BCn-ne-giysem/id6835842857" target="_blank" rel="noopener">App Store ↗</a></div>
+      <img src="assets/katman-1.jpg" alt="Katman ekranı: ince ceket giy, 12:00’de çıkar" loading="lazy">
+    </article>
+    <article class="kart genis" id="sweetspot" style="--z:#1F33D6;--m:#FFE600">
+      <div class="kart-yazi"><h3>SWEETSPOT</h3><p>sakin, manzaralı bir yer bulduk. bir dahaki sefere de bulabilmek için işaretlemek istedim.</p><a class="dugme" href="https://apps.apple.com/tr/app/sweetspot-sakl%C4%B1-yerler/id6824031187" target="_blank" rel="noopener">App Store ↗</a></div>
+      <img src="assets/sweetspot-feed.jpg" alt="SweetSpot ekranı: Kapadokya’da gün batımı" loading="lazy">
+    </article>
+    <article class="kart " id="here" style="--z:#E9E7DF;--m:#D3202F">
+      <div class="kart-yazi"><h3>HERE.</h3><p>her gün aynı kafedeyiz ama yan masayla hiç konuşmuyoruz.</p><a class="dugme" href="https://apps.apple.com/tr/app/here/id6767262061" target="_blank" rel="noopener">App Store ↗</a></div>
+      <img src="assets/here-venues.jpg" alt="here. ekranı: yakındaki mekânlar" loading="lazy">
+    </article>
+    <article class="kart yatay" id="notecook" style="--z:#D3202F;--m:#FFF1D6">
+      <div class="kart-yazi"><h3>NOTECOOK</h3><p>ipad'de not alıyorum. not uygulamaları ise hep aynı, sıkıcı.</p><a class="dugme" href="https://apps.apple.com/tr/app/notecook/id6811676558" target="_blank" rel="noopener">App Store ↗</a></div>
+      <img src="assets/notecook-light.jpg" alt="notecook ekranı: el yazısıyla fizik notu" loading="lazy">
+    </article>
+    <article class="kart " id="okwhatever" style="--z:#111114;--m:#F6E7C8">
+      <div class="kart-yazi"><h3>OKWHATEVER.</h3><p>bir cümle yaz, temiz bir yazı kartına dönüşsün.</p><a class="dugme" href="https://apps.apple.com/tr/app/okwhatever-text-cards/id6849829070" target="_blank" rel="noopener">App Store ↗</a></div>
+      <img src="assets/okwhatever-1.jpg" alt="okwhatever ekranı: yazı kartı" loading="lazy">
+    </article>
+  </section>
+  </div></div>
+  <section class="acik" id="acik-kaynak" data-m="#111114">
+    <h2>AÇIK KAYNAK</h2>
+    <a href="https://github.com/kerem-sahin/create-video-engine" target="_blank" rel="noopener"><b>create-video-engine</b><span>markanı öğrenen, her düzeltmeyi defterine yazan video stüdyosu.</span><i aria-hidden="true">↗</i></a>
+    <a href="https://github.com/kerem-sahin/second-quota" target="_blank" rel="noopener"><b>second-quota</b><span>claude planlar, ağır işi google'ın ajanına yaptırır, sonucu kontrol eder.</span><i aria-hidden="true">↗</i></a>
+    <a href="https://github.com/kerem-sahin/plainparse" target="_blank" rel="noopener"><b>plainparse</b><span>türkçe ve ingilizce cümleyi göreve çeviren swift paketi.</span><i aria-hidden="true">↗</i></a>
+    <div class="nasil"><h2>NASIL ÇALIŞIYORUM</h2><p>yapay zekâyı sihirli bir kutu gibi değil, yönettiğim bir ekip gibi kullanıyorum. ne yapılacağına ben karar veriyorum, sonucu ben kontrol ediyorum. commit'lerimde claude'un ortak yazar olarak görünmesi bilinçli.</p></div>
+  </section>
+  <footer class="son" id="yaz" data-m="#F6E7C8">
+    <p class="son-soz">bir sorun ya da fikrin varsa yaz, dönerim.</p>
+    <a class="posta" href="mailto:subatcontact@gmail.com">subatcontact@gmail.com</a>
+    <p class="son-link"><a href="https://github.com/kerem-sahin" target="_blank" rel="noopener">GitHub ↗</a><a href="https://apps.apple.com/tr/developer/id1896448188" target="_blank" rel="noopener">App Store ↗</a></p>
+    <img class="avatar" src="assets/avatar-full.png" alt="" width="100" height="320" loading="lazy">
+    <p class="son-alt"><span>© 2026 Kerem Şahin</span><a href="#top">Başa dön ↑</a></p>
+  </footer>
+</main>
+<script src="sekiller.js?v=1"></script>
+<script src="program.js?v=1"></script>
+<script src="gecis.js?v=1"></script>
+<script src="vaka.js?v=1"></script>
+<script src="dogumlar.js?v=1"></script>
+<script src="cumle.js?v=1"></script>
+<script src="afisler.js?v=1"></script>
+</body>
+</html>

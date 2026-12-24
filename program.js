@@ -19,6 +19,8 @@ const kis = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const dilim = (p, a, b) => kis((p - a) / (b - a));
 const yumus = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 
+const sakince = t => t < .5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2;   // yumus'tan yavaş: kâğıt parmağı fazla geçmesin
+
 const satirlar = (secili, gercek) => ISLER.map((w, i) => gercek
   ? `<a class="satir${w.bas ? " bas" : ""}" href="#${w.hedef || w.id}" data-i="${i}"><b>${w.ad}</b></a>`
   : `<span class="satir${w.bas ? " bas" : ""}${i === secili ? " on" : ""}"><b>${w.ad}</b><em>${w.yer}</em></span>`).join("");
@@ -34,7 +36,7 @@ sahne.insertAdjacentHTML("afterbegin", kagit(GIRIS, -1) + ISLER.map(kagit).join(
 document.querySelector(".gercek").innerHTML = satirlar(-1, true);
 const kagitlar = [...sahne.querySelectorAll(".kagit")], sekiller = kagitlar.map(k => k.querySelector(".sekil"));
 const bar = document.querySelector(".bar");
-const ADIM = .42, SON = .9;                         // her kâğıt .42 ekran; en sonda Kör Nokta'ya dalış .9 ekran
+const ADIM = .85, GECIS = .55, SON = .9;            // her kâğıt .85 ekran: %55'i geçiş, kalanında durur; en sonda Kör Nokta'ya dalış .9 ekran
 bolum.style.height = `calc(100lvh + ${((kagitlar.length - 1) * ADIM + SON) * 100}svh)`;
 
 const kapak = document.querySelector(".kapak"), dalan = document.querySelector(".dalan"), yer = document.querySelector(".yildiz-yer");
@@ -68,7 +70,7 @@ function kare() {
   let ust = 0;
   gecisKare();
   if (br.top < vh && br.bottom > 0) {
-    const t = kagitlar.map((_, i) => i ? (sakin ? +(x > i - .3) : yumus(dilim(x, i - .6, i))) : 1);
+    const t = kagitlar.map((_, i) => i ? (sakin ? +(x > i - .3) : sakince(dilim(x, i - GECIS, i))) : 1);
     t.forEach((v, i) => { if (v > .5) ust = i; });
     const tam = t.lastIndexOf(1);
     kagitlar.forEach((k, i) => {

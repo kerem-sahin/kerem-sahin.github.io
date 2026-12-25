@@ -26,6 +26,7 @@ h1 { font: 400 100px/.86 var(--dev); font-variation-settings: "wdth" 88; white-s
 .yildiz-yer { display: inline-block; width: .6em; height: .6em; margin: 0 .07em; vertical-align: .03em; }
 .dalan { position: absolute; z-index: 9; fill: #FFE600; overflow: visible; }
 .avatar { position: absolute; right: 7vw; bottom: 0; height: min(50svh, 78vw); width: auto; image-rendering: pixelated; z-index: 4; }
+.bakan { position: absolute; image-rendering: auto; right: 5vw; bottom: 0; height: min(58svh, 88vw, var(--bosluk, 50svh)); aspect-ratio: 2 / 3; z-index: 4; pointer-events: none; }
 .kapak-alt { margin-top: auto; z-index: 5; }
 .kapak-alt p { font: 300 clamp(22px, 3vw, 44px)/1.08 var(--duz); letter-spacing: -.02em; }
 .kapak-alt small { display: block; margin-top: 18px; font: 500 13px/1 var(--mono); color: #FFE600; }
@@ -136,7 +137,8 @@ button.hane.polis i { transform: none; }
   h1 { display: flex; flex-direction: column; margin-top: 3vh; } h1 span { width: max-content; } h1 span:last-child { margin-top: .1em; }
   .yildiz-yer { position: absolute; width: 30vw; height: 30vw; right: 0; top: 76px; margin: 0; }
   .avatar { height: min(40svh, 84vw); right: 4vw; }
-  .kapak-alt { padding-right: 28vw; }
+  .bakan { height: min(37svh, 82vw, var(--bosluk, 37svh)); right: -2vw; }
+  .kapak-alt { padding-right: 50vw; } .kapak-alt small { white-space: nowrap; }
   .program .sahne { --u: min(calc(50svh / 10.1), 11vw); --px: 50vw; --py: 26svh; }
   .gorev { grid-template: none / 1fr; align-content: space-between; gap: 22px; } .fis { min-height: 148px; } .gorev-alt { flex-direction: column; align-items: flex-start; }
   .dogum { grid-template-columns: 1fr; gap: 18px; align-content: start; } .dogum-yazi { display: contents; } .dogum .dev { order: 1; } .iller { order: 2; width: 100%; max-width: 52svh; } .kader { order: 3; min-height: 8em; } .dogum .dugmeler { order: 4; } .dogum .neden { order: 5; } .dogum .kaynak { order: 6; }

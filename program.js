@@ -40,7 +40,8 @@ const ADIM = .85, GECIS = .55, SON = .9;            // her kâğıt .85 ekran: %
 bolum.style.height = `calc(100lvh + ${((kagitlar.length - 1) * ADIM + SON) * 100}svh)`;
 
 const kapak = document.querySelector(".kapak"), dalan = document.querySelector(".dalan"), yer = document.querySelector(".yildiz-yer");
-const baslik = document.querySelector("h1"), avatar = document.querySelector(".avatar"), sonen = document.querySelectorAll(".sonen");
+let avatar = document.querySelector(".avatar");
+const baslik = document.querySelector("h1"), sonen = document.querySelectorAll(".sonen");
 const devler = document.querySelectorAll(".dev");
 let yx = 0, yy = 0, yr = 1, hedef = 1;
 function olc() {
@@ -48,12 +49,16 @@ function olc() {
   baslik.style.fontSize = "100px"; const dik = innerHeight > innerWidth;
   const gen = baslik.parentElement.clientWidth - 2 * parseFloat(getComputedStyle(baslik.parentElement).paddingLeft);
   const enler = dik ? [...baslik.querySelectorAll("span")].map(s => s.offsetWidth) : [baslik.scrollWidth];
-  baslik.style.fontSize = Math.min(100 * gen / Math.max(...enler), innerHeight * (dik ? .34 : .6)) + "px";
+  baslik.style.fontSize = Math.min(100 * gen / Math.max(...enler), innerHeight * (dik ? .29 : .6)) + "px";
   devler.forEach(d => { d.style.fontSize = "100px"; d.style.fontSize = Math.min(100 * d.clientWidth / d.firstElementChild.offsetWidth, S() * (d.closest(".gorev") ? .36 : .5)) + "px"; });
   gecisOlc();
   const s = kapak.firstElementChild.getBoundingClientRect(), r = yer.getBoundingClientRect();
   yr = r.width; yx = r.left - s.left + yr / 2; yy = r.top - s.top + yr / 2;
   dalan.style.width = dalan.style.height = yr + "px"; dalan.style.left = yx - yr / 2 + "px"; dalan.style.top = yy - yr / 2 + "px";
+  // karakter adın altındaki boşluğa sığsın; saçının üstünde %4 boşluk var
+  const son = baslik.lastElementChild, o = document.createElement("i"); o.style.cssText = "display:inline-block"; son.append(o);
+  const taban = o.getBoundingClientRect().bottom - s.top; o.remove();
+  kapak.style.setProperty("--bosluk", Math.round((s.height - taban) / .97) + "px");
   hedef = 1.15 * Math.hypot(s.width, s.height) / (.456 * yr);
 }
 let barRenk = "";

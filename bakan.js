@@ -1,4 +1,4 @@
-/* Kapaktaki Kerem: başı imleci takip eder. assets/kerem-*.webp içinde iki videodan seçilmiş 160 kare var (iki dosya), üç parça halinde:
+/* Kapaktaki ve en alttaki Kerem: başı imleci takip eder. assets/kerem-*.webp içinde iki videodan seçilmiş 160 kare var (iki dosya), üç parça halinde:
    0–62 ön → sol → sol üst → yukarı, 63–154 ön → sağ → sağ üst → yukarı → ön, 155–159 iki "yukarı" arasındaki ara kareler. Parçalar neredeyse
    aynı karelerden bağlanır (BAG); baş hedefe hep bu yollardan, gerçek hareketle gider. Resim yüklenmezse ilk kare (kerem-on.webp) kalır.
    Çizimi ekran kartı yapar (WebGL); komşu kareler karıştırılır ki yavaşlarken basamak basamak görünmesin. */
@@ -76,11 +76,24 @@
     if (dx < 0) bak(aci < 60 ? ara(aci, 20, 60, SOL, SOLUST) : ara(aci, 60, 90, SOLUST, UST));
     else bak(aci < 45 ? ara(aci, 20, 45, SAG, SAGUST) : aci < 70 ? ara(aci, 45, 70, SAGUST, 130) : ara(aci, 70, 90, 130, USTSAG));
   }
+  // tek tuval var; kapak ile alt bölümden hangisi görünüyorsa oradaki sabit resmin yerine geçer
+  const yerler = [eski, document.querySelector(".son .bakan")], bolumler = [kapak, document.querySelector(".son")], acik = [true, false];
+  let surada = -1;
+  function tasi(n) {
+    if (n === surada) return;
+    if (surada >= 0) tuval.replaceWith(yerler[surada]);
+    yerler[n].replaceWith(tuval); surada = n; tuval.style.transform = ""; avatar = n ? eski : tuval;
+    boy(); kare();
+  }
   function basla() {
     tuval.className = "bakan"; tuval.setAttribute("role", "img"); tuval.setAttribute("aria-label", "Kerem'in çizgi film karakteri, imlece bakıyor");
-    eski.replaceWith(tuval); avatar = tuval; boy(); kare();
-    new ResizeObserver(boy).observe(tuval);
-    new IntersectionObserver(e => { gorunur = e[0].isIntersecting; if (gorunur) bak(hedefim); }).observe(tuval);
+    tasi(0); new ResizeObserver(boy).observe(tuval);
+    const gozcu = new IntersectionObserver(l => {
+      l.forEach(e => { acik[+(e.target === bolumler[1])] = e.isIntersecting; });
+      gorunur = acik[0] || acik[1]; if (!gorunur) return;
+      tasi(acik[0] ? 0 : 1); bak(hedefim);
+    });
+    bolumler.forEach(b => gozcu.observe(b));
     const izle = e => { dokundu = Date.now(); yone(e.clientX, e.clientY); };
     addEventListener("pointermove", izle, { passive: true }); addEventListener("pointerdown", izle, { passive: true });
     document.documentElement.addEventListener("pointerleave", () => bak(0));
@@ -99,5 +112,5 @@
       if (!gl.getError() && ++yuklu === 2) basla();
     } catch {}                                                     // olmazsa ilk kare yerinde kalır
   });
-  tuval.addEventListener("webglcontextlost", () => { tuval.replaceWith(eski); avatar = eski; gorunur = false; kare(); });
+  tuval.addEventListener("webglcontextlost", () => { if (surada >= 0) tuval.replaceWith(yerler[surada]); avatar = eski; gorunur = false; kare(); });
 })();

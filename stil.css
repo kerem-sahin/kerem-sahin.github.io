@@ -145,7 +145,7 @@ button.hane.polis i { transform: none; }
   .beden { justify-content: flex-start; gap: 10px; } #beden { position: static; width: 100%; height: auto; margin: 0; } .beden-yazi { gap: 12px; font-size: 17px; margin-top: 12px; }
   .kart, .kart.genis { grid-column: 1 / -1; min-height: 100svh; } .kart h3, .kart.genis h3 { font-size: 26vw; } .kart img { height: 52svh; } .kart.yatay { min-height: 0; } .kart.yatay img { height: auto; }
   .acik > a { grid-template-columns: 1fr auto; } .acik span { grid-row: 2; }
-  .son .avatar { height: 38svh; } .son-alt { flex-direction: column; gap: 4px; } .son-alt a { padding: 10px 0; } .son-link { flex-direction: column; gap: 4px; }
+  .son .bakan { height: min(38svh, 82vw); } .son-alt { flex-direction: column; gap: 4px; } .son-alt a { padding: 10px 0; } .son-link { flex-direction: column; gap: 4px; }
   .gorsel { left: auto; right: var(--pay); top: 54px; width: min(34svh, 62vw); transform: none; }
   .bilgi { left: var(--pay); right: var(--pay); bottom: calc(20px + 100lvh - 100svh); flex-direction: row; align-items: center; justify-content: space-between; min-height: 48px; }
   .bilgi p { font-size: 17px; } .bilgi .dugme { flex: none; }
